@@ -5,7 +5,7 @@ from rclpy.node import Node
 from std_msgs.msg import Bool, String
 
 RATE = 24000
-PREBUFFER = int(RATE * 2 * 0.2)   # 200 ms de PCM int16 mono
+PREBUFFER = int(RATE * 2 * 0.2)   # 200 ms PCM int16 mono
 
 class TTSNode(Node):
     def __init__(self):
@@ -38,14 +38,14 @@ class TTSNode(Node):
                 for chunk in r.iter_content(4096):
                     buf += chunk
                     if first:
-                        if len(buf) < PREBUFFER:      # on attend d'avoir ~200 ms d'avance
+                        if len(buf) < PREBUFFER:      # 200ms pre-buffering to avoid audio glitches
                             continue
                         self.get_logger().info(f'1er audio : {time.perf_counter() - t0:.2f}s')
                         first = False
                     n = len(buf) & ~1
                     out.write(buf[:n])
                     buf = buf[n:]
-                if buf:                               # réponse plus courte que le pré-buffer
+                if buf:                               # flush remaining bytes (if odd number of bytes, drop last byte)
                     out.write(buf[:len(buf) & ~1])
         except Exception as e:
             self.get_logger().error(f'Erreur TTS : {e}')

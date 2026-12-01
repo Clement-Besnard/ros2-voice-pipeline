@@ -18,12 +18,11 @@ setup(
     zip_safe=True,
     maintainer='Clément Besnard',
     maintainer_email='clementbesnard24@gmail.com',
-    description='Pipeline vocal micro -> LLM -> TTS',
+    description='Pipeline STT -> LLM -> TTS',
     license='MIT',
     extras_require={'test': ['pytest']},
     entry_points={
         'console_scripts': [
-            'echo_node = voice_pipeline.echo_node:main',
             'llm_node = voice_pipeline.llm_node:main',
             'stt_node = voice_pipeline.stt_node:main',
             'tts_node = voice_pipeline.tts_node:main',
