@@ -13,7 +13,7 @@ QUESTIONS = [
     'I am building a six-axis robotic arm. What are the main difficulties in computing '
     'its inverse kinematics, and how would you approach them in practice?',
 ]
-QUIET = 1.5  # s sans nouveau message = réponse terminée (gère le node en streaming)
+QUIET = 1.5  # s without any message from the LLM before considering the answer complete
 
 def direct(s, q):
     t = time.perf_counter()
